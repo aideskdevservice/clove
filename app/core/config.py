@@ -254,7 +254,9 @@ class Settings(BaseSettings):
 
     # Claude API Specific
     max_models: List[str] | str = Field(
-        default=["claude-opus-4-20250514"],
+        # [aidesk patch] Updated to Claude 4.6 Opus (released 2026-02-05)
+        # The previous value "claude-opus-4-20250514" was the 4.5-era date-suffixed ID
+        default=["claude-opus-4-6"],
         env="MAX_MODELS",
         description="Comma-separated list of models that require max plan accounts",
     )

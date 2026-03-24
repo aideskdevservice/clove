@@ -187,7 +187,8 @@ class Usage(BaseModel):
 
 class MessagesAPIRequest(BaseModel):
     model_config = ConfigDict(extra="allow")
-    model: str = Field(default="claude-opus-4-20250514")
+    # [aidesk patch] Updated default to Claude Opus 4.6 (2026-02-05)
+    model: str = Field(default="claude-opus-4-6")
     messages: List[InputMessage]
     max_tokens: int = Field(default=8192, ge=1)
     system: Optional[str | List[TextContent]] = None
