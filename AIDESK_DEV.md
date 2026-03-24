@@ -29,7 +29,10 @@
 cd ~/clove
 git checkout aidesk/main
 
-# 2. 构建本地镜像（会自动编译前端 + Python 后端）
+# 2. 初始化前端子模块（front/ 是 git submodule，首次使用必须执行）
+git submodule update --init --recursive
+
+# 3. 构建本地镜像（会自动编译前端 + Python 后端）
 #    注意：首次构建需要下载 node/python 基础镜像，大约 5~10 分钟
 cd ~/aidesk-workspace/deployment/clove-proxy
 docker compose build
